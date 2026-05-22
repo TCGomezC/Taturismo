@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Faz o site se adaptar a celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <title>TaTurismo</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="logo-tatu.png" />
+  <link rel="shortcut icon" type="image/png" href="logo-tatu.png" />
+
+  
+  <!-- DM Serif Display = fonte de título com serifa -->
+  <!-- DM Sans = fonte do corpo do texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Ícones gratuitos do Phosphor Icons (usaremos o envelope de e-mail) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- CSS linkado em arquivo separado -->
+  <link rel="stylesheet" href="lau.css" />
+</head>
+
+<body>
+
+  <!-- ======================================
+       NAVBAR
+       Barra fixa no topo da página.
+       Os links rolam até cada seção da página.
+  ====================================== -->
+  <header class="navbar">
+
+    <div class="navbar-logo">
+      <img src="logo-tatu.png" alt="Logo TaTurismo" class="logo-svg" />
+      <span class="logo-texto">TaTurismo</span>
+    </div>
+
+    <nav class="navbar-menu">
+   
+      <a href="#servicos">Serviços</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+  </header>
+
+
+  <!-- ======================================
+       HERO (BANNER PRINCIPAL)
+       Primeira coisa que o visitante vê.
+  ====================================== -->
+  <section class="hero" id="inicio">
+
+    <!-- Etiqueta acima do título -->
+    <span class="hero-tag">Turismo local</span>
+
+
+    <h1 class="hero-titulo">Descubra o melhor<br />da sua região</h1>
+
+    
+    <p class="hero-subtitulo">
+      Experiências únicas, preços honestos e agendamentos simples perto de você.
+    </p>
+
+    <!-- Botão que rola a página até os destinos -->
+    <a href="#destinos" class="btn-hero">Ver destinos</a>
+
+  </section>
+
+
+  <!-- ======================================
+       SERVIÇOS
+       Mostra o que a empresa oferece.
+  ====================================== -->
+  <section class="secao" id="servicos">
+
+    <div class="secao-cabecalho">
+
+      <h2 class="secao-titulo">Nossos serviços</h2>
+      <p class="secao-descricao">Tudo que você precisa para uma viagem tranquila e inesquecível.</p>
+    </div>
+
+    <div class="grade-servicos">
+
+    
+      <div class="card-servico">
+        <!-- Ícone do serviço -->
+        <div class="servico-icone">🗓️</div>
+
+        <h3 class="servico-nome">Agendamento online</h3>
+        <p class="servico-descricao">Reserve seu passeio pelo site ou por e-mail, sem burocracia.</p>
+      </div>
+
+      <!-- ── CARD DE SERVIÇO 2 ── -->
+      <div class="card-servico">
+        <div class="servico-icone">🧭</div>
+        <h3 class="servico-nome">Guia local</h3>
+        <p class="servico-descricao">Guias experientes que conhecem cada trilha e história da região.</p>
+      </div>
+
+      <!-- ── CARD DE SERVIÇO 3 ── -->
+      <div class="card-servico">
+        <div class="servico-icone">🚌</div>
+        <h3 class="servico-nome">Transporte incluso</h3>
+        <p class="servico-descricao">Saída e retorno organizados — é só aparecer e aproveitar.</p>
+      </div>
+
+      <!-- ── CARD DE SERVIÇO 4 ── -->
+      <div class="card-servico">
+        <div class="servico-icone">📸</div>
+        <h3 class="servico-nome">Registro fotográfico</h3>
+        <p class="servico-descricao">Fotos profissionais do seu passeio para guardar de lembrança.</p>
+      </div>
+
+
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       DESTINOS
+       Cards com os pacotes/destinos disponíveis.
+  ====================================== -->
+  <section class="secao secao-cinza" id="destinos">
+
+    <div class="secao-cabecalho">
+   
+      <h2 class="secao-titulo">Destinos disponíveis</h2>
+      <p class="secao-descricao">Escolha seu próximo destino e entre em contato para agendar.</p>
+    </div>
+
+    <div class="grade-destinos">
+
+ 
+      <div class="card-destino">
+
+        <img src="https://images.unsplash.com/photo-1614949260630-1d8a27791215?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Foto Foz do Iguaçu" class="destino-foto" />
+
+        <div class="destino-corpo">
+          <!-- Etiqueta de categoria -->
+          <span class="destino-tag">Natureza</span>
+
+       
+          <h3 class="destino-nome">Foz do Iguaçu</h3>
+          <p class="destino-descricao">Trilhas entre cachoeiras com vistas incríveis e fauna nativa.</p>
+
+          <div class="destino-info">
+            <span>⏱ 2 dias</span>
+            <span class="destino-preco">R$ 290 <small>/ pessoa</small></span>
+          </div>
+
+          <!-- Botão que rola até o contato -->
+          <a href="#contato" class="btn-agendar">Quero agendar</a>
+        </div>
+
+      </div>
+      <!-- ── FIM CARD 1 ── -->
+
+
+      <!-- ── CARD DESTINO 2 (destaque) ── -->
+      <div class="card-destino card-destaque">
+
+        <!-- Badge visível só neste card -->
+        <span class="badge-destaque">mais vendido</span>
+
+   
+        <img src="https://images.unsplash.com/photo-1585413145330-d093b633f303?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Foto ouro preto" class="destino-foto" />
+
+        <div class="destino-corpo">
+          <span class="destino-tag">Cachoeiras</span>
+
+          
+          <h3 class="destino-nome">Ouro Preto</h3>
+          <p class="destino-descricao">cidade historica de minas gerais com inumeros pontos turisticos e paisagens.</p>
+
+          <div class="destino-info">
+            <span>⏱ 1 dia</span>
+            <span class="destino-preco">R$ 150 <small>/ pessoa</small></span>
+          </div>
+
+          <a href="#contato" class="btn-agendar">Quero agendar</a>
+        </div>
+
+      </div>
+      <!-- ── FIM CARD 2 ── -->
+
+
+      <!-- ── CARD DESTINO 3 ── -->
+      <div class="card-destino">
+
+        
+        <img src="https://images.unsplash.com/photo-1679957631642-94f406206544?q=80&w=1597&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="ipanema" class="destino-foto" />
+
+        <div class="destino-corpo">
+          <span class="destino-tag destino-tag-cultural">Cultural</span>
+
+          <h3 class="destino-nome">Ipanema</h3>
+          <p class="destino-descricao">Praias lindas,paisagens e luxo, tudo de relaxante pra suas férias.</p>
+
+          <div class="destino-info">
+            <span>⏱ Meio dia</span>
+            <span class="destino-preco">R$ 80 <small>/ pessoa</small></span>
+          </div>
+
+          <a href="#contato" class="btn-agendar">Quero agendar</a>
+        </div>
+
+      </div>
+      <!-- ── FIM CARD 3 ── -->
+
+      
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       GALERIA DE FOTOS
+       Grade com as imagens dos passeios.
+       Coloque o link da imagem no atributo src="".
+  ====================================== -->
+
+    
+
+
+
+  <section class="secao" id="contato">
+
+    <div class="secao-cabecalho">
+   
+      <h2 class="secao-titulo">Entre em contato</h2>
+      <p class="secao-descricao">Escolha a forma, que preferir para entrar em contato.</p>
+    </div>
+
+    <div class="grade-contato">
+
+      <!-- ── CARD DE E-MAIL ── -->
+      <div class="card-contato">
+
+        <!-- Ícone de envelope do Phosphor Icons -->
+        <!-- ph-envelope é o nome da classe do ícone -->
+        <i class="ph ph-envelope contato-icone" aria-hidden="true"></i>
+
+        <h3 class="contato-titulo">E-mail</h3>
+        <p class="contato-descricao">Mande sua mensagem e responderemos em até 24h.</p>
+
+       
+        <a href="mailto:tgthigo115@hotmail.com?subject=Interesse em pacote de viagem" class="btn-contato">
+          <i class="ph ph-envelope" aria-hidden="true"></i>
+          Enviar e-mail
+        </a>
+
+      </div>
+
+      <!-- ── CARD DE WHATSAPP ── -->
+
+      <div class="card-contato">
+
+        <i class="ph ph-whatsapp-logo contato-icone" aria-hidden="true"></i>
+
+        <h3 class="contato-titulo">WhatsApp</h3>
+        <p class="contato-descricao">Prefere conversar pelo WhatsApp? Chama a gente!</p>
+
+     
+        <a href="https://wa.me/5531995573484?text=Olá!%20Tenho%20interesse%20em%20um%20pacote%20de%20viagem." class="btn-contato btn-whatsapp" target="_blank">
+          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+          Falar no WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       RODAPÉ
+       Parte de baixo da página.
+  ====================================== -->
+  <footer class="rodape">
+
+
+    <p class="rodape-copy">© 2026 TaTurismo</p>
+
+    <nav class="rodape-links">
+   
+      <a href="#">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+  </footer>
+
+
+</body>
+</html>

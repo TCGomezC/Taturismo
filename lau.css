@@ -1,0 +1,530 @@
+/* ================================================
+   style.css — Landing page de turismo local
+
+   Seções deste arquivo:
+   1. Variáveis globais (cores, fontes)
+   2. Reset geral
+   3. Navbar
+   4. Hero (banner principal)
+   5. Seções genéricas (título + descrição)
+   6. Serviços
+   7. Destinos
+   8. Contato
+   9. Rodapé
+   10. Espaço livre para suas alterações
+================================================ */
+
+
+/* ================================================
+   1. VARIÁVEIS GLOBAIS
+   Defina aqui as cores do site inteiro.
+   Altere um valor e muda em todos os lugares.
+================================================ */
+:root {
+  /* ✏️ Cores principais — troque pelos valores que quiser */
+  --cor-escura:       #301b04;  /* verde escuro — navbar, rodapé      */
+  --cor-media:        #573108;  /* verde médio — botões, destaques    */
+  --cor-clara:        #d4c4a8;  /* verde claro — fundos suaves        */
+  --cor-fundo:        #f7f9f7;  /* fundo padrão da página             */
+  --cor-fundo-cinza:  #f2f0f0;  /* fundo alternado de seção           */
+  --cor-branca:       #ffffff;
+  --cor-texto:        #303030;  /* texto escuro principal             */
+  --cor-texto-suave:  #161616;  /* texto secundário / descrições      */
+  --cor-borda:        #e0e0e0;  /* bordas de cards                    */
+
+  /* ✏️ Fontes — troque se importar outras no Google Fonts */
+  --fonte-titulo: 'DM Serif Display', serif;
+  --fonte-corpo:  'DM Sans', sans-serif;
+}
+
+
+/* ================================================
+   2. RESET GERAL
+   Remove estilos padrão do navegador.
+================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* scroll-behavior faz a rolagem suave ao clicar nos links do menu */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* ================================================
+   3. NAVBAR
+   Barra no topo com logo e menu.
+================================================ */
+.navbar {
+  background-color: var(--cor-escura);
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Sombra na parte de baixo da navbar — vai do marrom para transparente */
+  box-shadow: 0 8px 64px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100; /* garante que fica na frente dos outros elementos */
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-svg {
+  flex-shrink: 0;
+  height: 32px;
+  width: auto;
+}
+
+.logo-texto {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  color: var(--cor-branca);
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 32px;
+}
+
+.navbar-menu a {
+  font-size: 14px;
+  color: #e5dbcc;
+  transition: color 0.2s;
+}
+
+.navbar-menu a:hover {
+  color: var(--cor-branca);
+}
+
+
+/* ================================================
+   4. HERO (BANNER PRINCIPAL)
+   Bloco grande de apresentação.
+================================================ */
+.hero {
+  background-color: var(--cor-media);
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #f0e1d4;
+  font-size: 13px;
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.hero-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 42px;
+  font-weight: 400; /* a serifa já tem peso visual próprio */
+  color: var(--cor-branca);
+  margin-bottom: 16px;
+  line-height: 1.2;
+
+  /* ✏️ OPCIONAL: aumente o font-size para um título mais impactante */
+}
+
+.hero-subtitulo {
+  font-size: 16px;
+  color: var(--cor-clara);
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+.btn-hero {
+  display: inline-block;
+  background-color: var(--cor-branca);
+  color: var(--cor-escura);
+  font-family: var(--fonte-corpo);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 30px;
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-hero:hover {
+  opacity: 0.88;
+}
+
+
+/* ================================================
+   5. SEÇÕES GENÉRICAS
+   Estilos compartilhados entre todas as seções.
+================================================ */
+.secao {
+  padding: 64px 48px;
+}
+
+/* Seção com fundo levemente cinza (cor alternada) */
+.secao-cinza {
+  background-color: var(--cor-fundo-cinza);
+}
+
+/* Cabeçalho centralizado com título e descrição */
+.secao-cabecalho {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.secao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--cor-texto);
+  margin-bottom: 10px;
+}
+
+.secao-descricao {
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+
+/* ================================================
+   6. SERVIÇOS
+   Grade com os cards de serviço.
+================================================ */
+
+/* 4 colunas — vira 2 em telas menores com min() */
+.grade-servicos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+
+}
+
+.card-servico {
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.card-servico:hover {
+  border-color: var(--cor-clara); /* borda fica verde ao passar o mouse */
+}
+
+.servico-icone {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.servico-nome {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.servico-descricao {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+}
+
+
+/* ================================================
+   7. DESTINOS
+   Cards com foto, informações e botão de agendar.
+================================================ */
+.grade-destinos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+
+}
+
+.card-destino {
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  overflow: hidden; /* a imagem não vaza fora do card */
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.card-destino:hover {
+  border-color: var(--cor-clara);
+}
+
+/* Card com borda verde de destaque */
+.card-destaque {
+  border: 2px solid var(--cor-media);
+}
+
+/* Badge "mais vendido" fica no canto superior do card */
+.badge-destaque {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--cor-media);
+  color: var(--cor-branca);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  z-index: 1; /* fica na frente da imagem */
+}
+
+/* Foto no topo do card */
+.destino-foto {
+  width: 100%;          /* ocupa toda a largura do card */
+  height: 140px;        /* altura fixa — todas as fotos ficam do mesmo tamanho */
+  object-fit: cover;    /* recorta a foto para preencher sem distorcer */
+  display: block;       /* remove espaço extra que o navegador coloca em imagens */
+  background-color: var(--cor-clara); /* cor de fundo enquanto a foto carrega */
+  transition: transform 0.3s;
+}
+
+.card-destino:hover .destino-foto {
+  transform: scale(1.03); /* leve zoom ao passar o mouse */
+}
+
+/* Conteúdo textual do card */
+.destino-corpo {
+  padding: 16px;
+}
+
+/* Etiqueta de categoria (ex: "Natureza") */
+.destino-tag {
+  display: inline-block;
+  background-color: #f5eee8;
+  color: #5c3f1a;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+/* Variação da tag para a categoria cultural */
+.destino-tag-cultural {
+  background-color: #f3e9de;
+  color: #6d4511;
+}
+
+.destino-nome {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.destino-descricao {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+/* Linha com duração e preço lado a lado */
+.destino-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  margin-bottom: 14px;
+}
+
+.destino-preco {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cor-media);
+}
+
+/* "/ pessoa" do preço fica menor */
+.destino-preco small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaaaaa;
+}
+
+/* Botão de agendamento dentro do card */
+.btn-agendar {
+  display: block;
+  width: 100%;
+  background-color: var(--cor-media);
+  color: var(--cor-branca);
+  font-family: var(--fonte-corpo);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-agendar:hover {
+  background-color: var(--cor-escura);
+}
+
+
+/* ================================================
+   8. GALERIA DE FOTOS
+   Grade com as imagens dos passeios.
+================================================ */
+
+/* Grade com 3 colunas — cada foto ocupa o mesmo espaço */
+.grade-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+ 
+}
+
+
+
+
+/* ================================================
+   9. CONTATO
+   Cards com os canais de contato externos.
+================================================ */
+.grade-contato {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 700px;  /* limita a largura para não ficar largo demais */
+  margin: 0 auto;    /* centraliza na página */
+}
+
+.card-contato {
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 28px 24px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.card-contato:hover {
+  border-color: var(--cor-clara);
+}
+
+/* Ícone grande centralizado no card */
+.contato-icone {
+  font-size: 40px;
+  color: var(--cor-media);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.contato-titulo {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.contato-descricao {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Botão de contato (e-mail e WhatsApp) */
+.btn-contato {
+  display: inline-flex;       /* coloca ícone e texto na mesma linha */
+  align-items: center;
+  gap: 8px;                   /* espaço entre o ícone e o texto */
+  background-color: var(--cor-media);
+  color: var(--cor-branca);
+  font-family: var(--fonte-corpo);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 22px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-contato:hover {
+  background-color: var(--cor-escura);
+}
+
+/* Variação verde diferente para o botão de WhatsApp */
+.btn-whatsapp {
+  background-color: #d39c25; /* cor oficial do WhatsApp */
+  color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+  background-color: #a87c1d;
+}
+
+
+/* ================================================
+   10. RODAPÉ
+================================================ */
+.rodape {
+  background-color: var(--cor-escura);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rodape-copy {
+  font-size: 13px;
+  color: #aaa37a;
+}
+
+.rodape-links {
+  display: flex;
+  gap: 20px;
+}
+
+.rodape-links a {
+  font-size: 13px;
+  color: #aaa57a;
+  transition: color 0.2s;
+}
+
+.rodape-links a:hover {
+  color: var(--cor-branca);
+}
+
+
+/* ================================================
+   11. SEU ESPAÇO LIVRE
+   Adicione seus próprios estilos aqui embaixo!
+
+   Dicas para experimentar:
+   - Mudar a cor do hero:          .hero { background-color: ... }
+   - Deixar o título maior:        .hero-titulo { font-size: ... }
+   - Mudar a cor dos botões:       .btn-agendar { background-color: ... }
+   - Adicionar sombra nos cards:   .card-destino { box-shadow: ... }
+   - Mudar o fundo da página:      body { background-color: ... }
+================================================ */
+
+/* ✏️ SEU CÓDIGO AQUI */
